@@ -6,7 +6,7 @@ def multi_var_disc_sum(variables, func, limits): # Assuming uniform limits for v
         raise TypeError("Invalid bounds.")
     elif not all(isinstance(variable, sp.core.symbol.Symbol) for variable in variables): 
         raise TypeError("At least one variable is invalid.")
-    g = sp.lambdify(variables, func, modules = 'math')
+    g = sp.lambdify(variables, func, modules = "math")
     domain = range(limits[0], limits[1] + 1)
 
     return sum(g(*element) for element in it.product(domain, repeat = len(variables)))
